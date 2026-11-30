@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Παρατηρητήριο Τιμών Ακτοπλοϊκών Εισιτηρίων</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  .viz-root {
+    color-scheme: light;
+    --surface-0: #f6f6f4; --surface-1: #ffffff; --border: #e3e3e0;
+    --text-primary: #191919; --text-secondary: #666666; --grid: #ececea;
+    --series-1: #257de0; --series-2: #f47230; --pos: #b3261e; --neg: #1e7a34;
+  }
+  @media (prefers-color-scheme: dark) {
+    .viz-root {
+      color-scheme: dark;
+      --surface-0: #111111; --surface-1: #191919; --border: #2c2c2c;
+      --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
+      --series-1: #338ced; --series-2: #e76624; --pos: #ff8a80; --neg: #7bd88f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--surface-0); color: var(--text-primary); }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 0 0 12px; }
+  .muted { color: var(--text-secondary); font-size: 13px; }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-top: 16px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
+  select, button { font: inherit; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border);
+                   background: var(--surface-1); color: var(--text-primary); }
+  .seg button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); }
+  .chart { position: relative; height: 300px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { color: var(--text-secondary); font-weight: 600; cursor: pointer; }
+  tbody tr:hover { background: var(--surface-0); cursor: pointer; }
+  .up { color: var(--pos); } .down { color: var(--neg); }
+  .scroll { overflow-x: auto; }
+  .empty { padding: 40px 0; text-align: center; color: var(--text-secondary); }
+</style>
+</head>
+<body class="viz-root">
+<main>
+  <h1>Παρατηρητήριο Τιμών Ακτοπλοϊκών Εισιτηρίων</h1>
+  <div class="muted">Οι 40 ενδεικτικές συνδέσεις του Παρατηρητηρίου του Υπουργείου Ναυτιλίας. Χαμηλότερη τιμή ενήλικα ανά δρομολόγιο,
+    για αναχωρήσεις σε +7 και +30 ημέρες. Ενημέρωση: <span id="gen">–</span></div>
+
+  <div class="filters">
+    <div class="seg" role="group" aria-label="Κατηγορία">
+      <button data-cat="CV" aria-pressed="true">Ε/Γ-Ο/Γ (συμβατικά)</button>
+      <button data-cat="HS" aria-pressed="false">Ταχύπλοα</button>
+    </div>
+    <label>Σύνδεση <select id="route"></select></label>
+    <label>Μήνας πίνακα <select id="month"></select></label>
+  </div>
+
+  <div class="card">
+    <h2 id="dailyTitle">Ημερήσια μέση τιμή</h2>
+    <div class="chart"><canvas id="daily"></canvas></div>
+  </div>
+  <div class="card">
+    <h2 id="monthlyTitle">Μηνιαίος μέσος όρος</h2>
+    <div class="chart"><canvas id="monthly"></canvas></div>
+  </div>
+
+  <div class="card">
+    <h2>Μηνιαία σύνοψη όλων των συνδέσεων</h2>
+    <div class="muted" style="margin-bottom:8px">Μ.Ο. = μέσος όρος χαμηλότερων τιμών όλων των δρομολογίων του μήνα.
+      «ΥΝΑΝΠ 2025-W20» = μέση τιμή οικονομικής θέσης από το δελτίο τύπου της 20ής εβδομάδας 2025, για σύγκριση.</div>
+    <div class="scroll"><table id="tbl"><thead><tr>
+      <th>α/α</th><th>Σύνδεση</th><th>Μ.Ο. €</th><th>Ελάχ. €</th><th>Μέγ. €</th><th>+7 ημ. €</th><th>+30 ημ. €</th>
+      <th>Δρομολόγια</th><th>% έναντι πέρσι</th><th>ΥΝΑΝΠ 2025-W20 €</th>
+    </tr></thead><tbody></tbody></table></div>
+  </div>
+  <p class="muted">Πηγή τιμών: Ferryhopper (ενδεικτικές τιμές). Ιστορικά στοιχεία: Υπουργείο Ναυτιλίας & Νησιωτικής Πολιτικής.
+    Τα ακατέργαστα δεδομένα βρίσκονται στον φάκελο <code>data/</code> του αποθετηρίου.</p>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const css = v => getComputedStyle(document.body).getPropertyValue(v).trim();
+const eur = v => v == null ? "–" : v.toLocaleString("el-GR", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+let D, cat = "CV", dailyChart, monthlyChart;
+
+function baseOpts(yLabel) {
+  return {
+    responsive: true, maintainAspectRatio: false, interaction: {mode: "index", intersect: false},
+    plugins: {legend: {labels: {color: css("--text-primary"), usePointStyle: true}},
+              tooltip: {callbacks: {label: c => `${c.dataset.label}: ${eur(c.parsed.y)} €`}}},
+    scales: {
+      x: {ticks: {color: css("--text-secondary"), maxRotation: 0, autoSkip: true}, grid: {display: false}},
+      y: {ticks: {color: css("--text-secondary"), callback: v => v + " €"}, grid: {color: css("--grid")}, beginAtZero: true,
+          title: {display: !!yLabel, text: yLabel, color: css("--text-secondary")}}
+    }
+  };
+}
+
+const dailyCache = {};
+async function renderCharts() {
+  const rid = +$("#route").value;
+  if (!dailyCache[rid]) dailyCache[rid] = await fetch(`data/daily/${String(rid).padStart(2, "0")}.json`).then(r => r.json())
+    .then(a => a.map(([category, date, horizon, avg, n]) => ({category, date, horizon, avg, n}))).catch(() => []);
+  const name = D.routes.find(r => r.id === rid)?.name || "";
+  $("#dailyTitle").textContent = `Ημερήσια μέση τιμή · ${name}`;
+  $("#monthlyTitle").textContent = `Μηνιαίος μέσος όρος (με ελάχιστη/μέγιστη) · ${name}`;
+  const rows = dailyCache[rid].filter(d => d.category === cat);
+  const dates = [...new Set(rows.map(r => r.date))].sort();
+  const series = (h, color) => ({
+    label: `Αναχώρηση σε +${h} ημέρες`, borderColor: color, backgroundColor: color, borderWidth: 2,
+    pointRadius: 0, pointHoverRadius: 5, tension: 0.2, spanGaps: true,
+    data: dates.map(d => rows.find(r => r.date === d && r.horizon === h)?.avg ?? null)
+  });
+  dailyChart?.destroy();
+  dailyChart = new Chart($("#daily"), {type: "line",
+    data: {labels: dates, datasets: [series(7, css("--series-1")), series(30, css("--series-2"))]}, options: baseOpts()});
+
+  const m = D.monthly.filter(d => d.route_id === rid && d.category === cat);
+  monthlyChart?.destroy();
+  const o = baseOpts();
+  o.plugins.legend.display = false;
+  o.plugins.tooltip.callbacks.afterLabel = c => { const r = m[c.dataIndex];
+    return [`Ελάχιστη: ${eur(r.min)} €`, `Μέγιστη: ${eur(r.max)} €`, `Δρομολόγια: ${r.n}`,
+            r.yoy_pct == null ? "" : `Έναντι πέρσι: ${r.yoy_pct > 0 ? "+" : ""}${r.yoy_pct}%`].filter(Boolean); };
+  monthlyChart = new Chart($("#monthly"), {type: "bar",
+    data: {labels: m.map(r => r.month), datasets: [{label: "Μέσος όρος", data: m.map(r => r.avg),
+      backgroundColor: css("--series-1"), borderRadius: 4, maxBarThickness: 40}]}, options: o});
+}
+
+function renderTable() {
+  const month = $("#month").value;
+  const tb = $("#tbl tbody"); tb.innerHTML = "";
+  for (const r of D.routes) {
+    const m = D.monthly.find(x => x.route_id === r.id && x.category === cat && x.month === month) || {};
+    const mi = D.ministry.find(x => +x.route_id === r.id && x.category === cat);
+    const yoy = m.yoy_pct == null ? "–" : `<span class="${m.yoy_pct > 0 ? "up" : "down"}">${m.yoy_pct > 0 ? "+" : ""}${m.yoy_pct}%</span>`;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${String(r.id).padStart(2, "0")}</td><td>${r.name}</td><td>${eur(m.avg)}</td><td>${eur(m.min)}</td>
+      <td>${eur(m.max)}</td><td>${eur(m.avg_h7)}</td><td>${eur(m.avg_h30)}</td><td>${m.n ?? "–"}</td><td>${yoy}</td>
+      <td>${mi && mi.economy_eur ? eur(+mi.economy_eur) : "–"}</td>`;
+    tr.onclick = () => { $("#route").value = r.id; renderCharts(); window.scrollTo({top: 0, behavior: "smooth"}); };
+    tb.appendChild(tr);
+  }
+}
+
+fetch("data/summary.json").then(r => r.json()).then(d => {
+  D = d;
+  $("#gen").textContent = new Date(d.generated).toLocaleString("el-GR");
+  $("#route").innerHTML = d.routes.map(r => `<option value="${r.id}">${String(r.id).padStart(2, "0")} · ${r.name}</option>`).join("");
+  $("#route").value = 24;
+  const months = [...new Set(d.monthly.map(m => m.month))].sort().reverse();
+  $("#month").innerHTML = months.length ? months.map(m => `<option>${m}</option>`).join("") : "<option>–</option>";
+  document.querySelectorAll(".seg button").forEach(b => b.onclick = () => {
+    cat = b.dataset.cat;
+    document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    renderCharts(); renderTable();
+  });
+  $("#route").onchange = renderCharts;
+  $("#month").onchange = renderTable;
+  renderCharts(); renderTable();
+});
+</script>
+</body>
+</html>

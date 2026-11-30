@@ -1,0 +1,35 @@
+name: Καθημερινή συλλογή τιμών
+
+on:
+  schedule:
+    - cron: "15 4 * * *"   # 07:15 ώρα Ελλάδας (χειμώνας)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Συλλογή τιμών
+        run: python -m scraper.fetch
+      - name: Μέσοι όροι & JSON για το dashboard
+        run: python -m scraper.aggregate
+      - name: Commit δεδομένων
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs/data
+          git diff --cached --quiet || git commit -m "Δεδομένα $(date -u +%F)"
+          git push
