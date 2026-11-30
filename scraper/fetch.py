@@ -35,7 +35,7 @@ def resolve_ports(client: FerryhopperMCP) -> dict:
         return cache
     try:
         fh_ports = [p for p in client.get_ports() if (p.get("countryName") or "").lower() in ("greece", "ελλάδα", "")]
-    except MCPError as e:
+    except Exception as e:
         print(f"get_ports απέτυχε ({e}); χρήση των πρώτων υποψήφιων ονομάτων", file=sys.stderr)
         fh_ports = []
     by_norm = {norm(p["name"]): p["name"] for p in fh_ports}

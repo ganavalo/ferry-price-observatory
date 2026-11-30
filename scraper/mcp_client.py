@@ -17,14 +17,16 @@ class MCPError(RuntimeError):
 def _parse(resp: requests.Response) -> dict:
     ctype = resp.headers.get("Content-Type", "")
     if "text/event-stream" in ctype:
-        msg = None
-        for line in resp.text.splitlines():
+        resp.encoding = "utf-8"
+        msg, buf = None, []
+        for line in resp.text.splitlines() + [""]:
             if line.startswith("data:"):
-                data = line[5:].strip()
-                if data:
-                    obj = json.loads(data)
-                    if "result" in obj or "error" in obj:
-                        msg = obj
+                buf.append(line[6:] if line[5:6] == " " else line[5:])
+            elif line == "" and buf:  # τέλος γεγονότος SSE: οι γραμμές data ενώνονται με \n
+                obj = json.loads("\n".join(buf))
+                buf = []
+                if "result" in obj or "error" in obj:
+                    msg = obj
         if msg is None:
             raise MCPError(f"Κενή απάντηση SSE: {resp.text[:200]}")
         return msg
