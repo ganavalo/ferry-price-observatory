@@ -7,23 +7,15 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "ministry"
-BASE = "https://passengersynanp.yna.gov.gr/wp-content/uploads/"
-URLS = [
-    "2025/05/DeltioTypou20Week230525.pdf", "2025/05/DeltioTypou19Week160525.pdf",
-    "2025/05/DeltioTypou17week240425.pdf", "2025/04/DeltioTypou16week240425.pdf",
-    "2025/04/DeltioTypou15week220425.pdf", "2025/04/DeltioTypouWeek14.pdf", "2025/04/DeltioTypouWeek13.pdf",
-    "2025/03/DeltioTypou27032512Week.pdf", "2025/03/DeltioTypouW11Mar25.pdf", "2025/03/DeltioTypouW10Mar25.pdf",
-    "2025/03/DeltioTypou9W25.pdf", "2025/02/DeltioTypou8W25.pdf", "2025/02/DeltioTypouParatTim07W2025.pdf",
-    "2025/02/DeltioTypouParatTimon6E2025.pdf", "2025/02/DeltioTypouParatTimon5E2025.pdf",
-    "2025/01/DeltioTypouParatTimon4E2025.pdf", "2025/01/DeltioTypouParatTimon3E2025.pdf",
-    "2025/01/DeltioTypou2H2025.pdf", "2025/01/DeltioTypouDek24Ian25.pdf",
-]
+CDX = "https://web.archive.org/cdx/search/cdx"
+# Το site του υπουργείου μπλοκάρει τους servers του GitHub, οπότε τα PDF κατεβαίνουν από το Wayback Machine.
 FIELDS = ["week", "week_start", "week_end", "route_id", "route", "category",
           "economy_eur", "economy_yoy_pct", "car_eur", "car_yoy_pct"]
 TOKEN = re.compile(r"€\s*[\d.,]+|-?\d+,\d+|(?<!\S)[-–](?!\S)")
@@ -67,6 +59,9 @@ def parse_text(txt: str) -> list[dict]:
 def import_pdf(path: Path) -> int:
     txt = subprocess.run(["pdftotext", "-layout", str(path), "-"], capture_output=True, text=True, check=True).stdout
     rows = parse_text(txt)
+    if rows and (dt.date.fromisoformat(rows[0]["week_end"]) - dt.date.fromisoformat(rows[0]["week_start"])).days > 7:
+        print(f"{path.name}: μηνιαίο δελτίο, παράλειψη")
+        return 0
     if not rows:
         print(f"{path.name}: δεν βρέθηκαν γραμμές", file=sys.stderr)
         return 0
@@ -84,16 +79,29 @@ def main(args):
         for a in args:
             import_pdf(Path(a))
         return
+    s = requests.Session()
+    s.headers["User-Agent"] = "ferry-price-observatory/1.0"
+    r = s.get(CDX, params={"url": "passengersynanp.yna.gov.gr/wp-content/uploads/", "matchType": "prefix",
+                           "output": "json", "fl": "timestamp,original", "filter": "statuscode:200",
+                           "collapse": "urlkey", "limit": 5000}, timeout=180)
+    r.raise_for_status()
+    snaps = [x for x in r.json()[1:] if x[1].lower().endswith(".pdf")
+             and re.search(r"deltio|%CE%94%CE%95%CE%9B%CE%A4%CE%99%CE%9F", x[1], re.I)]
+    print(f"{len(snaps)} αρχειοθετημένα δελτία στο Wayback")
     with tempfile.TemporaryDirectory() as d:
-        for u in URLS:
-            p = Path(d) / Path(u).name
-            try:
-                r = requests.get(BASE + u, timeout=60, headers={"User-Agent": "ferry-price-observatory/1.0"})
-                r.raise_for_status()
-                p.write_bytes(r.content)
-                import_pdf(p)
-            except Exception as e:
-                print(f"{u}: ΣΦΑΛΜΑ {e}", file=sys.stderr)
+        for ts, url in snaps:
+            p = Path(d) / Path(url).name[-80:]
+            for attempt in range(3):
+                try:
+                    resp = s.get(f"https://web.archive.org/web/{ts}id_/{url}", timeout=120)
+                    resp.raise_for_status()
+                    p.write_bytes(resp.content)
+                    import_pdf(p)
+                    break
+                except Exception as e:
+                    print(f"{Path(url).name}: ΣΦΑΛΜΑ {e}", file=sys.stderr)
+                    time.sleep(10)
+            time.sleep(2)
 
 
 if __name__ == "__main__":
