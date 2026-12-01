@@ -12,6 +12,8 @@ from pathlib import Path
 
 import requests
 
+from .routes import ROUTES
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "ministry"
 CDX = "https://web.archive.org/cdx/search/cdx"
@@ -58,11 +60,19 @@ KNOWN_SNAPSHOTS = [
     ("20250803184555", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/05/DeltioTypou19Week160525.pdf"),
     ("20250803175312", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/05/DeltioTypou20Week230525.pdf"),
 ]
-FIELDS = ["week", "week_start", "week_end", "route_id", "route", "category",
+FIELDS = ["week", "week_start", "week_end", "route_id", "source_no", "route", "category",
           "economy_eur", "economy_yoy_pct", "car_eur", "car_yoy_pct"]
 TOKEN = re.compile(r"€\s*[\d.,]+|-?\d+,\d+|(?<!\S)[-–](?!\S)")
 ROW = re.compile(r"^\s*(\d{1,2})\s+(.+?)\s{2,}(.*)$")
 DATES = re.compile(r"(\d{2})\.(\d{2})\.(\d{4})\s+έως(?:\s+και)?\s+(\d{2})\.(\d{2})\.(\d{4})")
+
+
+def _key(name: str) -> str:
+    return name.replace("ΑΙΔΗΨΟΣ", "ΑΙΔΗΨΟ").replace("–", "-").replace(" ", "")
+
+
+# Η λίστα συνδέσεων του υπουργείου άλλαξε τον Απρίλιο 2025, γι' αυτό η αντιστοίχιση γίνεται με το όνομα.
+ROUTE_BY_NAME = {_key(n): i for i, n, _, _ in ROUTES}
 
 
 def num(x: str) -> str:
@@ -92,7 +102,8 @@ def parse_text(txt: str) -> list[dict]:
                 print(f"  παράλειψη γραμμής: {line.strip()[:80]}", file=sys.stderr)
                 continue
             rows.append({"week": week, "week_start": start.isoformat(), "week_end": end.isoformat(),
-                         "route_id": int(r[1]), "route": r[2].strip().replace("–", "-"), "category": cat,
+                         "route_id": ROUTE_BY_NAME.get(_key(r[2].strip()), ""), "source_no": int(r[1]),
+                         "route": r[2].strip().replace("–", "-"), "category": cat,
                          "economy_eur": num(toks[0]), "economy_yoy_pct": num(toks[1]),
                          "car_eur": num(toks[2]), "car_yoy_pct": num(toks[3])})
     return rows

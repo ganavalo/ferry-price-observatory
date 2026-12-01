@@ -62,7 +62,7 @@ def main():
     # Μηνιαίος μέσος όρος των εβδομαδιαίων τιμών του υπουργείου (μήνας = μήνας έναρξης εβδομάδας)
     mm = defaultdict(list)
     for r in ministry:
-        if r["economy_eur"]:
+        if r["economy_eur"] and r["route_id"]:
             mm[(int(r["route_id"]), r["category"], r["week_start"][:7])].append(float(r["economy_eur"]))
     ministry_monthly = [{"route_id": k[0], "category": k[1], "month": k[2], "weeks": len(v), "avg": round(mean(v), 2)}
                         for k, v in sorted(mm.items())]
