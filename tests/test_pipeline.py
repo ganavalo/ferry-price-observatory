@@ -14,8 +14,8 @@ class T(unittest.TestCase):
         res = {"legs": [{"options": [
             {"id": "a", "segments": [{"departureDateTime": "2026-12-07T07:00:00+02:00", "ownerCompany": "Blue Star",
                                       "vessel": {"name": "Blue Star Delos"},
-                                      "accommodations": [{"type": "DECK", "expectedPrice": {"totalPriceInCents": 4150}},
-                                                         {"type": "SEAT", "expectedPrice": {"totalPriceInCents": 5200}}]}]},
+                                      "accommodations": [{"type": "LOUNGE_DECK", "expectedPrice": {"totalPriceInCents": 4150}},
+                                                         {"type": "SEAT_NUMBERED_STANDARD", "expectedPrice": {"totalPriceInCents": 5200}}]}]},
             {"id": "b", "segments": [{}, {}]},
         ]}]}
         rows = extract_rows(res, 24, "Π-Μ", "Piraeus", "Mykonos", "2026-12-07", 7, "2026-11-30")

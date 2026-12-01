@@ -97,7 +97,13 @@ HIGH_SPEED_KEYWORDS = [
 ]
 
 
-def classify(vessel_name: str) -> str:
-    """'HS' για ταχύπλοο, 'CV' για συμβατικό Ε/Γ-Ο/Γ. Ευρετικός κανόνας με βάση το όνομα πλοίου."""
+def classify(vessel_name: str, acc_types=()) -> str:
+    """'HS' για ταχύπλοο, 'CV' για συμβατικό Ε/Γ-Ο/Γ.
+    Ευρετικός κανόνας: όνομα πλοίου, ή πλοίο χωρίς κατάστρωμα (LOUNGE_DECK) και χωρίς καμπίνες."""
     n = f" {(vessel_name or '').lower()} "
-    return "HS" if any(k in n for k in HIGH_SPEED_KEYWORDS) else "CV"
+    if any(k in n for k in HIGH_SPEED_KEYWORDS):
+        return "HS"
+    types = [t or "" for t in acc_types]
+    if types and not any(t.startswith("LOUNGE_DECK") or "CABIN" in t for t in types):
+        return "HS"
+    return "CV"

@@ -31,6 +31,7 @@ def resolve_ports(client: FerryhopperMCP) -> dict:
     """Αντιστοιχίζει τα ελληνικά ονόματα λιμένων σε ονόματα της Ferryhopper και τα αποθηκεύει."""
     cache = json.loads(PORTS_CACHE.read_text()) if PORTS_CACHE.exists() else {}
     missing = [k for k in PORTS if k not in cache]
+    ports_tmp = {}
     if not missing:
         return cache
     try:
@@ -38,6 +39,8 @@ def resolve_ports(client: FerryhopperMCP) -> dict:
     except Exception as e:
         print(f"get_ports απέτυχε ({e}); χρήση των πρώτων υποψήφιων ονομάτων", file=sys.stderr)
         fh_ports = []
+    if fh_ports:
+        (DATA / "ferryhopper_ports.json").write_text(json.dumps(fh_ports, ensure_ascii=False, indent=0))
     by_norm = {norm(p["name"]): p["name"] for p in fh_ports}
     for gr in missing:
         found = None
@@ -51,11 +54,13 @@ def resolve_ports(client: FerryhopperMCP) -> dict:
                 if hits:
                     found = sorted(hits, key=len)[0]
                     break
-        cache[gr] = found or PORTS[gr][0]
-        if not found:
-            print(f"ΠΡΟΣΟΧΗ: δεν βρέθηκε λιμάνι για {gr}, δοκιμή με '{cache[gr]}'", file=sys.stderr)
+        if found:
+            cache[gr] = found
+        else:  # δεν αποθηκεύεται, ώστε να ξαναδοκιμαστεί την επόμενη φορά
+            ports_tmp[gr] = PORTS[gr][0]
+            print(f"ΠΡΟΣΟΧΗ: δεν βρέθηκε λιμάνι για {gr}, δοκιμή με '{ports_tmp[gr]}'", file=sys.stderr)
     PORTS_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True))
-    return cache
+    return {**cache, **ports_tmp}
 
 
 def extract_rows(result: dict, route_id: int, route: str, frm: str, to: str, date: str, horizon: int, today: str):
@@ -71,14 +76,20 @@ def extract_rows(result: dict, route_id: int, route: str, frm: str, to: str, dat
             prices = [c for _, c in accs if isinstance(c, (int, float)) and c > 0]
             if not prices:
                 continue
+            # «Οικονομική θέση»: τιμή καταστρώματος αν υπάρχει, αλλιώς η φθηνότερη θέση
+            deck = [c for t, c in accs if (t or "").startswith("LOUNGE_DECK") and isinstance(c, (int, float)) and c > 0]
+            economy = min(deck) if deck else min(prices)
+            comp = seg.get("ownerCompany") or seg.get("marketingCompany") or ""
+            if isinstance(comp, dict):
+                comp = comp.get("name", "")
             vessel = (seg.get("vessel") or {}).get("name", "")
             rows.append({
                 "collected_on": today, "route_id": route_id, "route": route, "from_port": frm, "to_port": to,
                 "departure_date": date, "horizon_days": horizon,
                 "departure_time": seg.get("departureDateTime", ""), "arrival_time": seg.get("arrivalDateTime", ""),
-                "company": seg.get("ownerCompany") or seg.get("marketingCompany") or "",
-                "vessel": vessel, "category": classify(vessel),
-                "min_price_eur": round(min(prices) / 100, 2),
+                "company": comp,
+                "vessel": vessel, "category": classify(vessel, [t for t, _ in accs]),
+                "min_price_eur": round(economy / 100, 2),
                 "accommodations": "|".join(f"{t}:{c}" for t, c in accs),
             })
     return rows
