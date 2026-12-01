@@ -2,7 +2,7 @@ name: Καθημερινή συλλογή τιμών
 
 on:
   schedule:
-    - cron: "15 4 * * *"   # 07:15 ώρα Ελλάδας (χειμώνας)
+    - cron: "15 4 * * *"   # 06:15 ώρα Ελλάδας (χειμώνας), 07:15 (καλοκαίρι)
   workflow_dispatch: {}
 
 permissions:
@@ -32,4 +32,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data docs/data
           git diff --cached --quiet || git commit -m "Δεδομένα $(date -u +%F)"
-          git push
+          git pull --rebase && git push

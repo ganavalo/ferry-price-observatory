@@ -59,12 +59,25 @@ def main():
     for p in sorted(MIN_DIR.glob("*.csv")):
         with p.open() as f:
             ministry += list(csv.DictReader(f))
+    # Μηνιαίος μέσος όρος των εβδομαδιαίων τιμών του υπουργείου (μήνας = μήνας έναρξης εβδομάδας)
+    mm = defaultdict(list)
+    for r in ministry:
+        if r["economy_eur"]:
+            mm[(int(r["route_id"]), r["category"], r["week_start"][:7])].append(float(r["economy_eur"]))
+    ministry_monthly = [{"route_id": k[0], "category": k[1], "month": k[2], "weeks": len(v), "avg": round(mean(v), 2)}
+                        for k, v in sorted(mm.items())]
+    mmi = {(m["route_id"], m["category"], m["month"]): m for m in ministry_monthly}
+    for m in monthly_out:
+        prev_key = (m["route_id"], m["category"], f"{int(m['month'][:4]) - 1}{m['month'][4:]}")
+        if m["yoy_pct"] is None and prev_key in mmi:  # σύγκριση με τα στοιχεία του υπουργείου
+            m["yoy_pct"] = round((m["avg"] / mmi[prev_key]["avg"] - 1) * 100, 2)
+            m["yoy_source"] = "ΥΝΑΝΠ"
 
     OUT.mkdir(parents=True, exist_ok=True)
     payload = {
         "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
         "routes": [{"id": i, "name": n} for i, n, _, _ in ROUTES],
-        "monthly": monthly_out, "ministry": ministry,
+        "monthly": monthly_out, "ministry_monthly": ministry_monthly,
     }
     (OUT / "summary.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
     # Ημερήσια σειρά ανά σύνδεση σε ξεχωριστό αρχείο, ώστε η σελίδα να φορτώνει μόνο ό,τι χρειάζεται

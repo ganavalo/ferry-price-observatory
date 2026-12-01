@@ -70,10 +70,10 @@
   <div class="card">
     <h2>Μηνιαία σύνοψη όλων των συνδέσεων</h2>
     <div class="muted" style="margin-bottom:8px">Μ.Ο. = μέσος όρος χαμηλότερων τιμών όλων των δρομολογίων του μήνα.
-      «ΥΝΑΝΠ 2025-W20» = μέση τιμή οικονομικής θέσης από το δελτίο τύπου της 20ής εβδομάδας 2025, για σύγκριση.</div>
+      «ΥΝΑΝΠ πέρσι» = μέση τιμή οικονομικής θέσης του ίδιου μήνα του προηγούμενου έτους από τα δελτία τύπου του Υπουργείου (όπου υπάρχουν).</div>
     <div class="scroll"><table id="tbl"><thead><tr>
       <th>α/α</th><th>Σύνδεση</th><th>Μ.Ο. €</th><th>Ελάχ. €</th><th>Μέγ. €</th><th>+7 ημ. €</th><th>+30 ημ. €</th>
-      <th>Δρομολόγια</th><th>% έναντι πέρσι</th><th>ΥΝΑΝΠ 2025-W20 €</th>
+      <th>Δρομολόγια</th><th>% έναντι πέρσι</th><th>ΥΝΑΝΠ πέρσι €</th>
     </tr></thead><tbody></tbody></table></div>
   </div>
   <p class="muted">Πηγή τιμών: Ferryhopper (ενδεικτικές τιμές). Ιστορικά στοιχεία: Υπουργείο Ναυτιλίας & Νησιωτικής Πολιτικής.
@@ -110,7 +110,7 @@ async function renderCharts() {
   const dates = [...new Set(rows.map(r => r.date))].sort();
   const series = (h, color) => ({
     label: `Αναχώρηση σε +${h} ημέρες`, borderColor: color, backgroundColor: color, borderWidth: 2,
-    pointRadius: 0, pointHoverRadius: 5, tension: 0.2, spanGaps: true,
+    pointRadius: dates.length < 20 ? 3 : 0, pointHoverRadius: 5, tension: 0.2, spanGaps: true,
     data: dates.map(d => rows.find(r => r.date === d && r.horizon === h)?.avg ?? null)
   });
   dailyChart?.destroy();
@@ -118,15 +118,20 @@ async function renderCharts() {
     data: {labels: dates, datasets: [series(7, css("--series-1")), series(30, css("--series-2"))]}, options: baseOpts()});
 
   const m = D.monthly.filter(d => d.route_id === rid && d.category === cat);
+  const mm = D.ministry_monthly.filter(d => d.route_id === rid && d.category === cat);
+  const months = [...new Set([...m, ...mm].map(r => r.month))].sort();
   monthlyChart?.destroy();
   const o = baseOpts();
-  o.plugins.legend.display = false;
-  o.plugins.tooltip.callbacks.afterLabel = c => { const r = m[c.dataIndex];
+  o.plugins.tooltip.callbacks.afterLabel = c => { if (c.datasetIndex !== 0) return [];
+    const r = m.find(x => x.month === months[c.dataIndex]); if (!r) return [];
     return [`Ελάχιστη: ${eur(r.min)} €`, `Μέγιστη: ${eur(r.max)} €`, `Δρομολόγια: ${r.n}`,
             r.yoy_pct == null ? "" : `Έναντι πέρσι: ${r.yoy_pct > 0 ? "+" : ""}${r.yoy_pct}%`].filter(Boolean); };
   monthlyChart = new Chart($("#monthly"), {type: "bar",
-    data: {labels: m.map(r => r.month), datasets: [{label: "Μέσος όρος", data: m.map(r => r.avg),
-      backgroundColor: css("--series-1"), borderRadius: 4, maxBarThickness: 40}]}, options: o});
+    data: {labels: months, datasets: [
+      {label: "Παρατηρητήριο (Ferryhopper)", data: months.map(x => m.find(r => r.month === x)?.avg ?? null),
+       backgroundColor: css("--series-1"), borderRadius: 4, maxBarThickness: 40},
+      {label: "ΥΝΑΝΠ (μ.ο. εβδομαδιαίων δελτίων)", data: months.map(x => mm.find(r => r.month === x)?.avg ?? null),
+       backgroundColor: css("--series-2"), borderRadius: 4, maxBarThickness: 40}]}, options: o});
 }
 
 function renderTable() {
@@ -134,12 +139,13 @@ function renderTable() {
   const tb = $("#tbl tbody"); tb.innerHTML = "";
   for (const r of D.routes) {
     const m = D.monthly.find(x => x.route_id === r.id && x.category === cat && x.month === month) || {};
-    const mi = D.ministry.find(x => +x.route_id === r.id && x.category === cat);
+    const prevMonth = month.length === 7 ? `${+month.slice(0, 4) - 1}${month.slice(4)}` : "";
+    const mi = D.ministry_monthly.find(x => x.route_id === r.id && x.category === cat && x.month === prevMonth);
     const yoy = m.yoy_pct == null ? "–" : `<span class="${m.yoy_pct > 0 ? "up" : "down"}">${m.yoy_pct > 0 ? "+" : ""}${m.yoy_pct}%</span>`;
     const tr = document.createElement("tr");
     tr.innerHTML = `<td>${String(r.id).padStart(2, "0")}</td><td>${r.name}</td><td>${eur(m.avg)}</td><td>${eur(m.min)}</td>
       <td>${eur(m.max)}</td><td>${eur(m.avg_h7)}</td><td>${eur(m.avg_h30)}</td><td>${m.n ?? "–"}</td><td>${yoy}</td>
-      <td>${mi && mi.economy_eur ? eur(+mi.economy_eur) : "–"}</td>`;
+      <td>${mi ? eur(mi.avg) : "–"}</td>`;
     tr.onclick = () => { $("#route").value = r.id; renderCharts(); window.scrollTo({top: 0, behavior: "smooth"}); };
     tb.appendChild(tr);
   }
