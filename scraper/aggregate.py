@@ -73,11 +73,25 @@ def main():
             m["yoy_pct"] = round((m["avg"] / mmi[prev_key]["avg"] - 1) * 100, 2)
             m["yoy_source"] = "ΥΝΑΝΠ"
 
+    # Τιμές «από» αρχειοθετημένων σελίδων Ferryhopper (Wayback Machine)
+    wb = defaultdict(list)
+    wbp = ROOT / "data" / "wayback" / "ferryhopper_route_pages.csv"
+    if wbp.exists():
+        with wbp.open() as f:
+            for r in csv.DictReader(f):
+                cv = r["cv_from"] or r["adult_from_ab"]
+                if cv:
+                    wb[(int(r["route_id"]), "CV", r["month"])].append(float(cv))
+                if r["hs_from"]:
+                    wb[(int(r["route_id"]), "HS", r["month"])].append(float(r["hs_from"]))
+    wayback_monthly = [{"route_id": k[0], "category": k[1], "month": k[2], "snapshots": len(v), "from": round(mean(v), 2)}
+                       for k, v in sorted(wb.items())]
+
     OUT.mkdir(parents=True, exist_ok=True)
     payload = {
         "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
         "routes": [{"id": i, "name": n} for i, n, _, _ in ROUTES],
-        "monthly": monthly_out, "ministry_monthly": ministry_monthly,
+        "monthly": monthly_out, "ministry_monthly": ministry_monthly, "wayback_monthly": wayback_monthly,
     }
     (OUT / "summary.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
     # Ημερήσια σειρά ανά σύνδεση σε ξεχωριστό αρχείο, ώστε η σελίδα να φορτώνει μόνο ό,τι χρειάζεται

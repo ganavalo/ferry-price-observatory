@@ -1,9 +1,0 @@
-name: Διερεύνηση Wayback
-on: { workflow_dispatch: {} }
-jobs:
-  probe:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-      - run: pip install requests && python -m scraper.wayback_probe

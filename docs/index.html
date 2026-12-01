@@ -10,14 +10,14 @@
     color-scheme: light;
     --surface-0: #f6f6f4; --surface-1: #ffffff; --border: #e3e3e0;
     --text-primary: #191919; --text-secondary: #666666; --grid: #ececea;
-    --series-1: #257de0; --series-2: #f47230; --pos: #b3261e; --neg: #1e7a34;
+    --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --pos: #b3261e; --neg: #1e7a34;
   }
   @media (prefers-color-scheme: dark) {
     .viz-root {
       color-scheme: dark;
       --surface-0: #111111; --surface-1: #191919; --border: #2c2c2c;
       --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
-      --series-1: #338ced; --series-2: #e76624; --pos: #ff8a80; --neg: #7bd88f;
+      --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --pos: #ff8a80; --neg: #7bd88f;
     }
   }
   * { box-sizing: border-box; }
@@ -64,6 +64,9 @@
   </div>
   <div class="card">
     <h2 id="monthlyTitle">Μηνιαίος μέσος όρος</h2>
+    <div class="muted" style="margin-bottom:8px">Μπλε: δικές μας καθημερινές μετρήσεις. Πορτοκαλί: δελτία Υπουργείου (έως Μάιο 2025).
+      Πράσινο: η χαμηλότερη τιμή «από» που έδειχνε η σελίδα της διαδρομής στη Ferryhopper, όπως αρχειοθετήθηκε στο Wayback Machine
+      (λίγες λήψεις ανά μήνα· είναι ελάχιστη τιμή, όχι μέσος όρος).</div>
     <div class="chart"><canvas id="monthly"></canvas></div>
   </div>
 
@@ -119,7 +122,8 @@ async function renderCharts() {
 
   const m = D.monthly.filter(d => d.route_id === rid && d.category === cat);
   const mm = D.ministry_monthly.filter(d => d.route_id === rid && d.category === cat);
-  const months = [...new Set([...m, ...mm].map(r => r.month))].sort();
+  const wb = (D.wayback_monthly || []).filter(d => d.route_id === rid && d.category === cat);
+  const months = [...new Set([...m, ...mm, ...wb].map(r => r.month))].sort();
   monthlyChart?.destroy();
   const o = baseOpts();
   o.plugins.tooltip.callbacks.afterLabel = c => { if (c.datasetIndex !== 0) return [];
@@ -131,7 +135,9 @@ async function renderCharts() {
       {label: "Παρατηρητήριο (Ferryhopper)", data: months.map(x => m.find(r => r.month === x)?.avg ?? null),
        backgroundColor: css("--series-1"), borderRadius: 4, maxBarThickness: 40},
       {label: "ΥΝΑΝΠ (μ.ο. εβδομαδιαίων δελτίων)", data: months.map(x => mm.find(r => r.month === x)?.avg ?? null),
-       backgroundColor: css("--series-2"), borderRadius: 4, maxBarThickness: 40}]}, options: o});
+       backgroundColor: css("--series-2"), borderRadius: 4, maxBarThickness: 40},
+      {label: "Ferryhopper τιμή «από» (αρχείο Wayback)", data: months.map(x => wb.find(r => r.month === x)?.from ?? null),
+       backgroundColor: css("--series-3"), borderRadius: 4, maxBarThickness: 40}]}, options: o});
 }
 
 function renderTable() {
