@@ -24,6 +24,8 @@ jobs:
       - run: pip install requests
       - name: Συλλογή τιμών
         run: python -m scraper.fetch
+      - name: Δείκτης τιμών Eurostat (θαλάσσιες μεταφορές)
+        run: python -m scraper.hicp || echo "HICP μη διαθέσιμο σήμερα"
       - name: Μέσοι όροι & JSON για το dashboard
         run: python -m scraper.aggregate
       - name: Commit δεδομένων

@@ -66,6 +66,13 @@
     <h2 id="monthlyTitle">Μηνιαίος μέσος όρος</h2>
     <div class="chart"><canvas id="monthly"></canvas></div>
   </div>
+  <div class="card" id="hicpCard" hidden>
+    <h2>Δείκτης τιμών: επιβατικές θαλάσσιες μεταφορές, Ελλάδα (μεταβολή % έναντι ίδιου μήνα πέρσι)</h2>
+    <div class="muted" style="margin-bottom:8px">Πηγή: Eurostat, Εναρμονισμένος Δείκτης Τιμών Καταναλωτή (<span id="hicpLabel"></span>).
+      Αφορά συνολικά τα ακτοπλοϊκά εισιτήρια της χώρας, όχι συγκεκριμένη σύνδεση. Καλύπτει και το κενό από τον Ιούνιο 2025,
+      όταν σταμάτησαν τα δελτία του Υπουργείου. Τελευταίος μήνας: <span id="hicpLast"></span>.</div>
+    <div class="chart"><canvas id="hicp"></canvas></div>
+  </div>
 
   <div class="card">
     <h2>Μηνιαία σύνοψη όλων των συνδέσεων</h2>
@@ -166,7 +173,28 @@ fetch("data/summary.json").then(r => r.json()).then(d => {
   $("#route").onchange = renderCharts;
   $("#month").onchange = renderTable;
   renderCharts(); renderTable();
+  renderHicp();
 });
+
+function renderHicp() {
+  const h = (D.hicp || []).filter(x => x.yoy_pct != null);
+  if (!h.length) return;
+  $("#hicpCard").hidden = false;
+  $("#hicpLabel").textContent = h[0].label;
+  $("#hicpLast").textContent = h[h.length - 1].month;
+  const o = baseOpts();
+  o.plugins.legend.display = false;
+  o.plugins.tooltip.callbacks.label = c => {
+    const r = h[c.dataIndex];
+    return [`Μεταβολή: ${r.yoy_pct > 0 ? "+" : ""}${r.yoy_pct}%`, r.index != null ? `Δείκτης: ${r.index} (${r.base})` : ""].filter(Boolean);
+  };
+  o.scales.y.beginAtZero = false;
+  o.scales.y.ticks.callback = v => v + "%";
+  o.scales.y.grid.color = c => c.tick.value === 0 ? css("--text-secondary") : css("--grid");
+  new Chart($("#hicp"), {type: "line", data: {labels: h.map(x => x.month), datasets: [{
+    label: "Μεταβολή %", data: h.map(x => x.yoy_pct), borderColor: css("--series-1"), backgroundColor: css("--series-1"),
+    borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0.2}]}, options: o});
+}
 </script>
 </body>
 </html>

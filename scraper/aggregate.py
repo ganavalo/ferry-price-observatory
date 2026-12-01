@@ -73,11 +73,21 @@ def main():
             m["yoy_pct"] = round((m["avg"] / mmi[prev_key]["avg"] - 1) * 100, 2)
             m["yoy_source"] = "ΥΝΑΝΠ"
 
+    hicp = []
+    hp = ROOT / "data" / "hicp_sea_passenger_gr.csv"
+    if hp.exists():
+        with hp.open() as f:
+            for r in csv.DictReader(f):
+                if r["month"] >= "2019-01":
+                    hicp.append({"month": r["month"], "label": r["label"],
+                                 "index": float(r["index"]) if r["index"] else None, "base": r["index_base"],
+                                 "yoy_pct": float(r["yoy_pct"]) if r["yoy_pct"] else None})
+
     OUT.mkdir(parents=True, exist_ok=True)
     payload = {
         "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
         "routes": [{"id": i, "name": n} for i, n, _, _ in ROUTES],
-        "monthly": monthly_out, "ministry_monthly": ministry_monthly,
+        "monthly": monthly_out, "ministry_monthly": ministry_monthly, "hicp": hicp,
     }
     (OUT / "summary.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
     # Ημερήσια σειρά ανά σύνδεση σε ξεχωριστό αρχείο, ώστε η σελίδα να φορτώνει μόνο ό,τι χρειάζεται
