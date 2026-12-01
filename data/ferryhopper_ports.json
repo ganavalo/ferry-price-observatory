@@ -1,0 +1,962 @@
+[
+{
+"name": "MILOS",
+"countryName": "Greece",
+"code": "MLO"
+},
+{
+"name": "AEGIALI",
+"countryName": "Greece",
+"code": "AIG"
+},
+{
+"name": "AEGINA (ALL PORTS)",
+"countryName": "Greece",
+"code": "AEG00"
+},
+{
+"name": "AEGINA",
+"countryName": "Greece",
+"code": "AEG"
+},
+{
+"name": "AGATHONISI",
+"countryName": "Greece",
+"code": "AGA"
+},
+{
+"name": "AG. KIRIAKI",
+"countryName": "Greece",
+"code": "GRAKM"
+},
+{
+"name": "AG.MARINA (AEGINA)",
+"countryName": "Greece",
+"code": "AAM"
+},
+{
+"name": "AG.MARINA (LEROS)",
+"countryName": "Greece",
+"code": "AGM"
+},
+{
+"name": "AGIOKAMPOS",
+"countryName": "Greece",
+"code": "AKA"
+},
+{
+"name": "AG. EFSTRATIOS",
+"countryName": "Greece",
+"code": "AES"
+},
+{
+"name": "AG. KIRIKOS",
+"countryName": "Greece",
+"code": "AGK"
+},
+{
+"name": "AG. KONSTANTINOS",
+"countryName": "Greece",
+"code": "AGC"
+},
+{
+"name": "AG. NIKOLAOS",
+"countryName": "Greece",
+"code": "AGN"
+},
+{
+"name": "AG. NIKOLAOS (ZAKYNTHOS)",
+"countryName": "Greece",
+"code": "SHI"
+},
+{
+"name": "AG. STEFANOS",
+"countryName": "Greece",
+"code": "GRASF"
+},
+{
+"name": "AGISTRI (ALL PORTS)",
+"countryName": "Greece",
+"code": "AG00"
+},
+{
+"name": "SKOPELOS (AGNONTAS)",
+"countryName": "Greece",
+"code": "ANS"
+},
+{
+"name": "ALEX/POLI",
+"countryName": "Greece",
+"code": "AXL"
+},
+{
+"name": "ALONISSOS",
+"countryName": "Greece",
+"code": "ALO"
+},
+{
+"name": "AMMOUDI",
+"countryName": "Greece",
+"code": "GRAMM"
+},
+{
+"name": "AMMOULIANI",
+"countryName": "Greece",
+"code": "GRAMI"
+},
+{
+"name": "AMORGOS (ALL PORTS)",
+"countryName": "Greece",
+"code": "AMR"
+},
+{
+"name": "ANAFI (ALL PORTS)",
+"countryName": "Greece",
+"code": "ANA00"
+},
+{
+"name": "ANAFI",
+"countryName": "Greece",
+"code": "ANA"
+},
+{
+"name": "ANDROS",
+"countryName": "Greece",
+"code": "AND"
+},
+{
+"name": "ANTIKYTHIRA",
+"countryName": "Greece",
+"code": "AKT"
+},
+{
+"name": "ANTIPAROS",
+"countryName": "Greece",
+"code": "ANP"
+},
+{
+"name": "ANTIPAROS (ALL PORTS)",
+"countryName": "Greece",
+"code": "ANP00"
+},
+{
+"name": "ARGOSTOLI",
+"countryName": "Greece",
+"code": "ARM"
+},
+{
+"name": "ARKITSA",
+"countryName": "Greece",
+"code": "AKR"
+},
+{
+"name": "ARKI",
+"countryName": "Greece",
+"code": "ARK"
+},
+{
+"name": "ASTAKOS",
+"countryName": "Greece",
+"code": "AST"
+},
+{
+"name": "ASTYPALEA",
+"countryName": "Greece",
+"code": "JTY"
+},
+{
+"name": "ATHENS (ALL PORTS)",
+"countryName": "Greece",
+"code": "ATH"
+},
+{
+"name": "CHANIA",
+"countryName": "Greece",
+"code": "CHA"
+},
+{
+"name": "CHIOS (ALL PORTS)",
+"countryName": "Greece",
+"code": "CH00"
+},
+{
+"name": "CHIOS",
+"countryName": "Greece",
+"code": "CHI"
+},
+{
+"name": "CHRISOMILEA (FOURNOI)",
+"countryName": "Greece",
+"code": "CHR"
+},
+{
+"name": "CORFU (ALL PORTS)",
+"countryName": "Greece",
+"code": "CFU00"
+},
+{
+"name": "CORFU",
+"countryName": "Greece",
+"code": "CFU"
+},
+{
+"name": "CRETE (ALL PORTS)",
+"countryName": "Greece",
+"code": "C00"
+},
+{
+"name": "DELOS",
+"countryName": "Greece",
+"code": "DEL"
+},
+{
+"name": "DIAFANI",
+"countryName": "Greece",
+"code": "DFN"
+},
+{
+"name": "DONOUSSA",
+"countryName": "Greece",
+"code": "DON"
+},
+{
+"name": "AEDIPSOS",
+"countryName": "Greece",
+"code": "AED"
+},
+{
+"name": "EREIKOUSSA",
+"countryName": "Greece",
+"code": "ERK"
+},
+{
+"name": "HERMIONI",
+"countryName": "Greece",
+"code": "ERM"
+},
+{
+"name": "EVDILOS",
+"countryName": "Greece",
+"code": "EYD"
+},
+{
+"name": "EVIA (ALL PORTS)",
+"countryName": "Greece",
+"code": "EV00"
+},
+{
+"name": "FANEROMENI, SALAMINA",
+"countryName": "Greece",
+"code": "GRFNR"
+},
+{
+"name": "FIRA (SANTORINI)",
+"countryName": "Greece",
+"code": "GRFIR"
+},
+{
+"name": "FISKARDO (KEFALONIA)",
+"countryName": "Greece",
+"code": "FSK"
+},
+{
+"name": "FOLEGANDROS (ALL PORTS)",
+"countryName": "Greece",
+"code": "FOL00"
+},
+{
+"name": "FOLEGANDROS",
+"countryName": "Greece",
+"code": "FOL"
+},
+{
+"name": "FOURNI KORSEON (ALL PORTS)",
+"countryName": "Greece",
+"code": "FOU00"
+},
+{
+"name": "FOURNI",
+"countryName": "Greece",
+"code": "FOU"
+},
+{
+"name": "FRIKES (ITHACA)",
+"countryName": "Greece",
+"code": "FRI"
+},
+{
+"name": "GLOSSA",
+"countryName": "Greece",
+"code": "GLO"
+},
+{
+"name": "GLYFA",
+"countryName": "Greece",
+"code": "GLY"
+},
+{
+"name": "GLYKA NERA",
+"countryName": "Greece",
+"code": "GRGKN"
+},
+{
+"name": "GYTHIO",
+"countryName": "Greece",
+"code": "GYT"
+},
+{
+"name": "CHALKI",
+"countryName": "Greece",
+"code": "CHL"
+},
+{
+"name": "HERAKLIO",
+"countryName": "Greece",
+"code": "HER"
+},
+{
+"name": "HYDRA",
+"countryName": "Greece",
+"code": "HYD"
+},
+{
+"name": "IGOUMENITSA",
+"countryName": "Greece",
+"code": "IGO"
+},
+{
+"name": "IKARIA",
+"countryName": "Greece",
+"code": "IKA"
+},
+{
+"name": "IOS",
+"countryName": "Greece",
+"code": "IOS"
+},
+{
+"name": "IOS (ALL PORTS)",
+"countryName": "Greece",
+"code": "IOS00"
+},
+{
+"name": "IRAKLIA",
+"countryName": "Greece",
+"code": "IRK"
+},
+{
+"name": "ITHAKI (ALL PORTS)",
+"countryName": "Greece",
+"code": "ITH00"
+},
+{
+"name": "KALYMNOS (ALL PORTS)",
+"countryName": "Greece",
+"code": "KA00"
+},
+{
+"name": "KALYMNOS",
+"countryName": "Greece",
+"code": "KAL"
+},
+{
+"name": "SKALA KAMIROU(RHO)",
+"countryName": "Greece",
+"code": "SKR"
+},
+{
+"name": "KARDAMENA",
+"countryName": "Greece",
+"code": "KRM"
+},
+{
+"name": "KARLOVASSI",
+"countryName": "Greece",
+"code": "KAR"
+},
+{
+"name": "KARPATHOS (ALL PORTS)",
+"countryName": "Greece",
+"code": "AO00"
+},
+{
+"name": "KARPATHOS",
+"countryName": "Greece",
+"code": "AOK"
+},
+{
+"name": "KARISTOS",
+"countryName": "Greece",
+"code": "KST"
+},
+{
+"name": "KASOS",
+"countryName": "Greece",
+"code": "KSJ"
+},
+{
+"name": "KASTELLORIZO",
+"countryName": "Greece",
+"code": "KAZ"
+},
+{
+"name": "KATAPOLA",
+"countryName": "Greece",
+"code": "AMO"
+},
+{
+"name": "KAVALA",
+"countryName": "Greece",
+"code": "KAV"
+},
+{
+"name": "KEA",
+"countryName": "Greece",
+"code": "KEA"
+},
+{
+"name": "KEA (ALL PORTS)",
+"countryName": "Greece",
+"code": "KEA00"
+},
+{
+"name": "KEFALONIA (ALL PORTS)",
+"countryName": "Greece",
+"code": "KE00"
+},
+{
+"name": "KOS (KEFALOS)",
+"countryName": "Greece",
+"code": "KFG"
+},
+{
+"name": "KIMOLOS",
+"countryName": "Greece",
+"code": "KMS"
+},
+{
+"name": "KISSAMOS",
+"countryName": "Greece",
+"code": "KIS"
+},
+{
+"name": "KORFOS",
+"countryName": "Greece",
+"code": "GRKFS"
+},
+{
+"name": "KOS (ALL PORTS)",
+"countryName": "Greece",
+"code": "KO00"
+},
+{
+"name": "KOS",
+"countryName": "Greece",
+"code": "KGS"
+},
+{
+"name": "KOUFONISIA",
+"countryName": "Greece",
+"code": "KOU"
+},
+{
+"name": "KILINI",
+"countryName": "Greece",
+"code": "KIL"
+},
+{
+"name": "KYMI",
+"countryName": "Greece",
+"code": "KYM"
+},
+{
+"name": "KYTHIRA",
+"countryName": "Greece",
+"code": "KTH"
+},
+{
+"name": "KYTHNOS",
+"countryName": "Greece",
+"code": "KYT"
+},
+{
+"name": "LAGKADA",
+"countryName": "Greece",
+"code": "GRLGK"
+},
+{
+"name": "LEROS",
+"countryName": "Greece",
+"code": "LER"
+},
+{
+"name": "LAVRIO",
+"countryName": "Greece",
+"code": "LAV"
+},
+{
+"name": "LEFKADA (ALL PORTS)",
+"countryName": "Greece",
+"code": "LEF00"
+},
+{
+"name": "LEFKADA",
+"countryName": "Greece",
+"code": "LEV"
+},
+{
+"name": "LEFKIMMI",
+"countryName": "Greece",
+"code": "LFK"
+},
+{
+"name": "LIPSI",
+"countryName": "Greece",
+"code": "LIP"
+},
+{
+"name": "LIMNOS",
+"countryName": "Greece",
+"code": "LMN"
+},
+{
+"name": "LEROS (ALL PORTS)",
+"countryName": "Greece",
+"code": "LE00"
+},
+{
+"name": "LESBOS (ALL PORTS)",
+"countryName": "Greece",
+"code": "LES00"
+},
+{
+"name": "LIXURI",
+"countryName": "Greece",
+"code": "LIX"
+},
+{
+"name": "LOUTRO CHANION",
+"countryName": "Greece",
+"code": "LTR"
+},
+{
+"name": "MANTOUDI",
+"countryName": "Greece",
+"code": "MTI"
+},
+{
+"name": "MARMARI",
+"countryName": "Greece",
+"code": "MRM"
+},
+{
+"name": "MASTIHARI",
+"countryName": "Greece",
+"code": "MAS"
+},
+{
+"name": "MATHRAKI",
+"countryName": "Greece",
+"code": "MTR"
+},
+{
+"name": "MEGANISI",
+"countryName": "Greece",
+"code": "MGN"
+},
+{
+"name": "MEGARA, PERAMA",
+"countryName": "Greece",
+"code": "GRMEG"
+},
+{
+"name": "MESTA (CHIOS)",
+"countryName": "Greece",
+"code": "MHI"
+},
+{
+"name": "METHANA",
+"countryName": "Greece",
+"code": "MET"
+},
+{
+"name": "METOCHI",
+"countryName": "Greece",
+"code": "GRMTX"
+},
+{
+"name": "MYKONOS (ALL PORTS)",
+"countryName": "Greece",
+"code": "JMK00"
+},
+{
+"name": "MYKONOS",
+"countryName": "Greece",
+"code": "JMK"
+},
+{
+"name": "AGISTRI-MYLI",
+"countryName": "Greece",
+"code": "AGG"
+},
+{
+"name": "MITILINI (LESBOS)",
+"countryName": "Greece",
+"code": "LES"
+},
+{
+"name": "NAXOS",
+"countryName": "Greece",
+"code": "JNX"
+},
+{
+"name": "NEAPOLIS",
+"countryName": "Greece",
+"code": "NEA"
+},
+{
+"name": "NYDRI (LEFKADA)",
+"countryName": "Greece",
+"code": "NID"
+},
+{
+"name": "NISYROS",
+"countryName": "Greece",
+"code": "NIS"
+},
+{
+"name": "NORTHERN GREECE (ALL PORTS)",
+"countryName": "Greece",
+"code": "GN00"
+},
+{
+"name": "OINOUSSES",
+"countryName": "Greece",
+"code": "INO"
+},
+{
+"name": "OTHONOI",
+"countryName": "Greece",
+"code": "OTH"
+},
+{
+"name": "PANORMITIS",
+"countryName": "Greece",
+"code": "PAN"
+},
+{
+"name": "PAROS",
+"countryName": "Greece",
+"code": "PAS"
+},
+{
+"name": "PATMOS (ALL PORTS)",
+"countryName": "Greece",
+"code": "PMS00"
+},
+{
+"name": "PATMOS",
+"countryName": "Greece",
+"code": "PMS"
+},
+{
+"name": "PATRA",
+"countryName": "Greece",
+"code": "GRA"
+},
+{
+"name": "PAXI",
+"countryName": "Greece",
+"code": "PAX"
+},
+{
+"name": "PESSADA (KEFALONIA)",
+"countryName": "Greece",
+"code": "PSK"
+},
+{
+"name": "PETRA, LESBOS",
+"countryName": "Greece",
+"code": "PET"
+},
+{
+"name": "PIRAEUS",
+"countryName": "Greece",
+"code": "PIR"
+},
+{
+"name": "ITHAKI (PISAETOS)",
+"countryName": "Greece",
+"code": "PSA"
+},
+{
+"name": "PLATANIA",
+"countryName": "Greece",
+"code": "GRPIA"
+},
+{
+"name": "POLLONIA",
+"countryName": "Greece",
+"code": "GRPOL"
+},
+{
+"name": "POROS",
+"countryName": "Greece",
+"code": "POR"
+},
+{
+"name": "POROS (KEFALONIA)",
+"countryName": "Greece",
+"code": "PKE"
+},
+{
+"name": "PORTO HELI (ALL PORTS)",
+"countryName": "Greece",
+"code": "PHE00"
+},
+{
+"name": "PORTO HELI",
+"countryName": "Greece",
+"code": "PHE"
+},
+{
+"name": "POUNTA (PAROS)",
+"countryName": "Greece",
+"code": "GRPOU"
+},
+{
+"name": "PSARA",
+"countryName": "Greece",
+"code": "PHA"
+},
+{
+"name": "PSERIMOS",
+"countryName": "Greece",
+"code": "PSE"
+},
+{
+"name": "PYTHAGORIO",
+"countryName": "Greece",
+"code": "PYT"
+},
+{
+"name": "RAFINA",
+"countryName": "Greece",
+"code": "RAF"
+},
+{
+"name": "RETHIMNO",
+"countryName": "Greece",
+"code": "RNO"
+},
+{
+"name": "RODOS (ALL PORTS)",
+"countryName": "Greece",
+"code": "RHO00"
+},
+{
+"name": "RODOS",
+"countryName": "Greece",
+"code": "RHO"
+},
+{
+"name": "THIRASIA",
+"countryName": "Greece",
+"code": "TRS"
+},
+{
+"name": "SAMI",
+"countryName": "Greece",
+"code": "SMI"
+},
+{
+"name": "SAMOS (ALL PORTS)",
+"countryName": "Greece",
+"code": "SMS"
+},
+{
+"name": "SAMOTHRAKI",
+"countryName": "Greece",
+"code": "SAM"
+},
+{
+"name": "THIRA (SANTORINI)",
+"countryName": "Greece",
+"code": "JTR"
+},
+{
+"name": "SANTORINI (ALL PORTS)",
+"countryName": "Greece",
+"code": "JTR00"
+},
+{
+"name": "SCHINOUSSA",
+"countryName": "Greece",
+"code": "SXI"
+},
+{
+"name": "SERIFOS",
+"countryName": "Greece",
+"code": "SER"
+},
+{
+"name": "SFAKIA",
+"countryName": "Greece",
+"code": "CSF"
+},
+{
+"name": "SIFNOS (ALL PORTS)",
+"countryName": "Greece",
+"code": "SIF00"
+},
+{
+"name": "SIFNOS",
+"countryName": "Greece",
+"code": "SIF"
+},
+{
+"name": "SIGRI",
+"countryName": "Greece",
+"code": "SIG"
+},
+{
+"name": "SIKINOS",
+"countryName": "Greece",
+"code": "SIK"
+},
+{
+"name": "SITIA",
+"countryName": "Greece",
+"code": "JSH"
+},
+{
+"name": "AGISTRI",
+"countryName": "Greece",
+"code": "AGS"
+},
+{
+"name": "SKIATHOS",
+"countryName": "Greece",
+"code": "JSI"
+},
+{
+"name": "SKOPELOS (ALL PORTS)",
+"countryName": "Greece",
+"code": "SK00"
+},
+{
+"name": "SKOPELOS",
+"countryName": "Greece",
+"code": "SKO"
+},
+{
+"name": "SKYROS",
+"countryName": "Greece",
+"code": "SKU"
+},
+{
+"name": "SOUVALA",
+"countryName": "Greece",
+"code": "SVA"
+},
+{
+"name": "SPETSES",
+"countryName": "Greece",
+"code": "SPE"
+},
+{
+"name": "SPETSES (ALL PORTS)",
+"countryName": "Greece",
+"code": "SPE00"
+},
+{
+"name": "SYMI (ALL PORTS)",
+"countryName": "Greece",
+"code": "SY00"
+},
+{
+"name": "SYMI",
+"countryName": "Greece",
+"code": "SYM"
+},
+{
+"name": "SYROS",
+"countryName": "Greece",
+"code": "JSY"
+},
+{
+"name": "SYROS (ALL PORTS)",
+"countryName": "Greece",
+"code": "JSY00"
+},
+{
+"name": "THIRASIA (ALL PORTS)",
+"countryName": "Greece",
+"code": "TRS00"
+},
+{
+"name": "THESSALONIKI",
+"countryName": "Greece",
+"code": "SKG"
+},
+{
+"name": "THIMAINA (FOURNOI)",
+"countryName": "Greece",
+"code": "THY"
+},
+{
+"name": "TILOS",
+"countryName": "Greece",
+"code": "THL"
+},
+{
+"name": "TINOS",
+"countryName": "Greece",
+"code": "TIN"
+},
+{
+"name": "TINOS (ALL PORTS)",
+"countryName": "Greece",
+"code": "TIN00"
+},
+{
+"name": "TRIKERI",
+"countryName": "Greece",
+"code": "GRTRK"
+},
+{
+"name": "TRYPITI",
+"countryName": "Greece",
+"code": "GRTRY"
+},
+{
+"name": "VASSILIKI (LEFKADA)",
+"countryName": "Greece",
+"code": "VAS"
+},
+{
+"name": "VATHI (SAMOS)",
+"countryName": "Greece",
+"code": "BTH"
+},
+{
+"name": "VOLOS",
+"countryName": "Greece",
+"code": "VOL"
+},
+{
+"name": "WESTERN GREECE (ALL PORTS)",
+"countryName": "Greece",
+"code": "GW00"
+},
+{
+"name": "ZAKYNTHOS (ALL PORTS)",
+"countryName": "Greece",
+"code": "ZTH00"
+},
+{
+"name": "ZAKYNTHOS",
+"countryName": "Greece",
+"code": "ZTH"
+}
+]
