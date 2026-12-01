@@ -1,5 +1,5 @@
 """Ανάκτηση ιστορικών τιμών (από Ιούνιο 2026) από αρχειοθετημένες σελίδες διαδρομών της Ferryhopper στο Wayback Machine.
-Κάθε σελίδα δείχνει «τιμές από» (χαμηλότερη τιμή) για 1 ενήλικα, 2 ενήλικες + 1 αυτοκίνητο και ανά εταιρεία.
+Κάθε σελίδα δείχνει «τιμές από» (χαμηλότερη τιμή όλων των πλοίων) για 1 ενήλικα και 2 ενήλικες + 1 αυτοκίνητο, ανά κατεύθυνση.
 Εκτέλεση: python -m scraper.wayback_backfill [YYYYMM_από] (προεπιλογή 202606)"""
 import csv
 import html
@@ -35,8 +35,7 @@ IGNORE = {"to", "athens", "ferry", "ferries", "from", "crete", "island", "port"}
 BLOCKERS = {"poros", "kefalonia", "glossa", "sitia", "souda", "kissamos", "rethymno", "karlovasi", "lemnos"}
 PAIR_TO_ROUTE = {frozenset((a, b)): (rid, a, b) for rid, _, a, b in ROUTES}
 
-FIELDS = ["snapshot", "month", "route_id", "url", "adult_from_ab", "adult_from_ba", "car_from_ab",
-          "cv_from", "hs_from", "operators"]
+FIELDS = ["snapshot", "month", "route_id", "url", "adult_from_ab", "adult_from_ba", "car_from_ab"]
 EUR = r"€\s*([\d.,]+)"
 
 
@@ -64,12 +63,6 @@ def text(h):
     return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " | ", h)))
 
 
-def dur_min(s):
-    h = re.search(r"(\d+)\s*h", s)
-    m = re.search(r"(\d+)\s*m", s)
-    return (int(h.group(1)) if h else 0) * 60 + (int(m.group(1)) if m else 0)
-
-
 def parse(page):
     out = {}
     m = re.search(r'<table[^>]*class="prices-table__table.*?</table>', page, re.S)
@@ -81,20 +74,6 @@ def parse(page):
             out["adult"] = (eur(vals[0][0]), eur(vals[0][1]))
         if len(vals) >= 3:  # 2 ενήλικες + 1 αυτοκίνητο, μείον 2 ενήλικες
             out["car"] = round(eur(vals[2][0]) - 2 * eur(vals[0][0]), 2)
-    i = page.find('class="operators-widget__container')
-    ops = []
-    if i > 0:
-        j = page.find('class="prices-table', i)
-        block = page[i:j if j > i else i + 60000]
-        for row in re.findall(r'class="operators-widget__table-row.*?(?=class="operators-widget__table-row|$)', block, re.S):
-            t = text(row)
-            price = re.search(r"from\s*\|*\s*" + EUR, t) or re.search(EUR, t)
-            dur = re.search(r"\|\s*(\d+h(?:\s*\d+m)?|\d+m)\s*\|", t)
-            name = next((x.strip() for x in t.split("|") if x.strip() and not x.strip()[0].isdigit()
-                         and "€" not in x and x.strip().lower() not in ("ferry company", "frequency", "duration", "price")), "")
-            if price and dur:
-                ops.append((name, dur_min(dur.group(1)), eur(price.group(1))))
-    out["ops"] = ops
     return out
 
 
@@ -143,22 +122,15 @@ def main(frm="202606"):
                 print(f"{url} {ts}: ΣΦΑΛΜΑ {e}", file=sys.stderr)
                 continue
             p = parse(page)
-            ops = p.get("ops", [])
-            cv = hs = None
-            if ops:
-                longest = max(d for _, d, _ in ops) or 1
-                cvp = [pr for _, d, pr in ops if d > 0.7 * longest]
-                hsp = [pr for _, d, pr in ops if d <= 0.7 * longest]
-                cv = min(cvp) if cvp else None
-                hs = min(hsp) if hsp else None
             adult = p.get("adult", (None, None))
             if not ab:
                 adult = adult[::-1]
             row = {"snapshot": ts, "month": f"{ts[:4]}-{ts[4:6]}", "route_id": rid, "url": url,
-                   "adult_from_ab": adult[0], "adult_from_ba": adult[1], "car_from_ab": p.get("car") if ab else None,
-                   "cv_from": cv, "hs_from": hs, "operators": "|".join(f"{n}:{d}:{pr}" for n, d, pr in ops)}
+                   "adult_from_ab": adult[0], "adult_from_ba": adult[1], "car_from_ab": p.get("car") if ab else None}
+            if adult[0] is None and adult[1] is None:
+                continue
             w.writerow(row)
-            print(f"{ts[:8]} {rid:02d} {url.split('/')[-1]}: ενήλικας από {adult[0]} €, Ε/Γ {cv}, ταχ. {hs}, {len(ops)} εταιρείες")
+            print(f"{ts[:8]} {rid:02d} {url.split('/')[-1]}: ενήλικας από {adult[0]} / {adult[1]} €, όχημα {row['car_from_ab']}")
             time.sleep(3)
 
 

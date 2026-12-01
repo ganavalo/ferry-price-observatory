@@ -35,3 +35,8 @@ pip install -r requirements.txt
 python -m scraper.fetch && python -m scraper.aggregate
 python -m unittest discover tests
 ```
+
+## Ιστορικό από το Wayback Machine (Ιούνιος 2026 και μετά)
+Το `scraper/wayback_backfill.py` διαβάζει τις αρχειοθετημένες σελίδες διαδρομών της Ferryhopper και κρατά την τιμή «από»
+για 1 ενήλικα (ανά κατεύθυνση) και, όπου υπάρχει, για όχημα. Αρχείο: `data/wayback/ferryhopper_route_pages.csv`.
+Τρέχει κάθε Δευτέρα για νέες λήψεις. Η κάλυψη είναι αραιή (κυρίως Ιούλιος–Αύγουστος 2026) και πρόκειται για ελάχιστη τιμή, όχι μέσο όρο.

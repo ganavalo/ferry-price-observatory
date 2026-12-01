@@ -79,11 +79,9 @@ def main():
     if wbp.exists():
         with wbp.open() as f:
             for r in csv.DictReader(f):
-                cv = r["cv_from"] or r["adult_from_ab"]
-                if cv:
-                    wb[(int(r["route_id"]), "CV", r["month"])].append(float(cv))
-                if r["hs_from"]:
-                    wb[(int(r["route_id"]), "HS", r["month"])].append(float(r["hs_from"]))
+                v = r["adult_from_ab"] or r["adult_from_ba"]
+                if v:  # χαμηλότερη τιμή όλων των πλοίων: εμφανίζεται μαζί με τα συμβατικά
+                    wb[(int(r["route_id"]), "CV", r["month"])].append(float(v))
     wayback_monthly = [{"route_id": k[0], "category": k[1], "month": k[2], "snapshots": len(v), "from": round(mean(v), 2)}
                        for k, v in sorted(wb.items())]
 
