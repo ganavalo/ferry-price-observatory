@@ -16,6 +16,48 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "ministry"
 CDX = "https://web.archive.org/cdx/search/cdx"
 # Το site του υπουργείου μπλοκάρει τους servers του GitHub, οπότε τα PDF κατεβαίνουν από το Wayback Machine.
+# Γνωστά στιγμιότυπα (εφεδρική λίστα όταν το CDX API του Wayback δεν απαντά)
+KNOWN_SNAPSHOTS = [
+    ("20241104221457", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2024/10/DeltioTypouParatTimon38E-1.pdf"),
+    ("20241104221442", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2024/10/DeltioTypouParatTimon39E.pdf"),
+    ("20241104221449", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2024/10/DeltioTypouParatTimon40E.pdf"),
+    ("20241104221530", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2024/10/DeltioTypouParatTimon41E.pdf"),
+    ("20241208115502", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2024/11/DeltioTypou47Evd.pdf"),
+    ("20241107024247", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2024/11/DeltioTypouParatTimon42E.pdf"),
+    ("20241107024248", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2024/11/DeltioTypouParatTimon43E.pdf"),
+    ("20241128103540", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2024/11/DeltioTypouParatTimon44E.pdf"),
+    ("20241128102659", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2024/11/DeltioTypouParatTimon45E.pdf"),
+    ("20241128101952", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2024/11/DeltioTypouParatTimon46E.pdf"),
+    ("20250214005521", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2024/12/DeltioTypou48Evd.pdf"),
+    ("20250214002939", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2024/12/DeltioTypou49Week.pdf"),
+    ("20250214015851", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2024/12/DeltioTypou51Week.pdf"),
+    ("20250214021505", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2024/12/DeltioTypouNoe2024.pdf"),
+    ("20250214024129", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2024/12/DeltioTypouWeek50.pdf"),
+    ("20250214014709", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/01/DeltioTypou2H2025.pdf"),
+    ("20250214015930", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/01/DeltioTypou52Week.pdf"),
+    ("20250214025602", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/01/DeltioTypouDek2024.pdf"),
+    ("20250117150204", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/01/DeltioTypouDek24Ian25.pdf"),
+    ("20250214015449", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/01/DeltioTypouParatTimon3E2025.pdf"),
+    ("20250214023440", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/01/DeltioTypouParatTimon4E2025.pdf"),
+    ("20250430124304", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/02/DeltioTypou8W25.pdf"),
+    ("20250430123358", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/02/DeltioTypouParatTim07W2025.pdf"),
+    ("20250430140556", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/02/DeltioTypouParatTimon5E2025.pdf"),
+    ("20250430124121", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/02/DeltioTypouParatTimon6E2025.pdf"),
+    ("20250430133659", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/02/DeltioTypouParatTimonIanouarios2025.pdf"),
+    ("20250430133537", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/03/DeltioTypou27032512Week.pdf"),
+    ("20250430141945", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/03/DeltioTypou9W25.pdf"),
+    ("20250430132240", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/03/DeltioTypouParatTimonFeb2025.pdf"),
+    ("20250430140443", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/03/DeltioTypouW10Mar25.pdf"),
+    ("20250430123617", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/03/DeltioTypouW11Mar25.pdf"),
+    ("20250523203229", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/04/DeltioTypou15week220425.pdf"),
+    ("20250426074252", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/04/DeltioTypou16week240425.pdf"),
+    ("20250430135918", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/04/DeltioTypouMarch2025.pdf"),
+    ("20250430133133", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/04/DeltioTypouWeek13.pdf"),
+    ("20250430133619", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/04/DeltioTypouWeek14.pdf"),
+    ("20250803172908", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/05/DeltioTypou17week240425.pdf"),
+    ("20250803184555", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/05/DeltioTypou19Week160525.pdf"),
+    ("20250803175312", "https://passengersynanp.yna.gov.gr/wp-content/uploads/2025/05/DeltioTypou20Week230525.pdf"),
+]
 FIELDS = ["week", "week_start", "week_end", "route_id", "route", "category",
           "economy_eur", "economy_yoy_pct", "car_eur", "car_yoy_pct"]
 TOKEN = re.compile(r"€\s*[\d.,]+|-?\d+,\d+|(?<!\S)[-–](?!\S)")
@@ -81,6 +123,15 @@ def main(args):
         return
     s = requests.Session()
     s.headers["User-Agent"] = "ferry-price-observatory/1.0"
+    try:
+        snaps = cdx_snapshots(s)
+    except Exception as e:
+        print(f"CDX μη διαθέσιμο ({e}), χρήση γνωστής λίστας", file=sys.stderr)
+        snaps = KNOWN_SNAPSHOTS
+    _download(s, snaps)
+
+
+def cdx_snapshots(s):
     r = s.get(CDX, params={"url": "passengersynanp.yna.gov.gr/wp-content/uploads/", "matchType": "prefix",
                            "output": "json", "fl": "timestamp,original", "filter": "statuscode:200",
                            "collapse": "urlkey", "limit": 5000}, timeout=180)
@@ -88,6 +139,10 @@ def main(args):
     snaps = [x for x in r.json()[1:] if x[1].lower().endswith(".pdf")
              and re.search(r"deltio|%CE%94%CE%95%CE%9B%CE%A4%CE%99%CE%9F", x[1], re.I)]
     print(f"{len(snaps)} αρχειοθετημένα δελτία στο Wayback")
+    return [tuple(x) for x in snaps]
+
+
+def _download(s, snaps):
     with tempfile.TemporaryDirectory() as d:
         for ts, url in snaps:
             p = Path(d) / Path(url).name[-80:]
