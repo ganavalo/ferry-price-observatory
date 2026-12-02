@@ -9,7 +9,7 @@ PORTS = {
     "ΒΟΛΟΣ": ["Volos"],
     "ΣΚΙΑΘΟΣ": ["Skiathos"],
     "ΣΚΟΠΕΛΟΣ": ["Skopelos", "Skopelos (Chora)", "Glossa"],
-    "ΗΡΑΚΛΕΙΟ": ["Heraklion", "Iraklio", "Heraklion (Crete)"],
+    "ΗΡΑΚΛΕΙΟ": ["Heraklio", "Heraklion", "Iraklio", "Heraklion (Crete)"],
     "ΘΗΡΑ": ["Santorini", "Thira", "Santorini (Thira)"],
     "ΗΓΟΥΜΕΝΙΤΣΑ": ["Igoumenitsa"],
     "ΚΕΡΚΥΡΑ": ["Corfu", "Kerkyra"],
