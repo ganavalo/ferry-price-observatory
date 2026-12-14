@@ -83,3 +83,11 @@ snapshot,month,route_id,url,adult_from_ab,adult_from_ba,car_from_ab
 20260815194103,2026-08,16,https://www.ferryhopper.com/el/ferry-routes/direct/mykonos-naxos,29.0,20.0,
 20261202095241,2026-12,21,https://www.ferryhopper.com/en/ferry-routes/direct/athens-piraeus-to-santorini,41.0,41.0,102.5
 20261202042429,2026-12,24,https://www.ferryhopper.com/en/ferry-routes/direct/piraeus-athens-to-mykonos,43.0,43.0,85.0
+20260815215153,2026-08,6,https://www.ferryhopper.com/en/ferry-routes/direct/corfu-igoumenitsa,5.0,5.6,
+20260816074501,2026-08,15,https://www.ferryhopper.com/el/ferry-routes/direct/kythnos-lavrio,15.0,15.0,
+20260816075622,2026-08,39,https://www.ferryhopper.com/en/ferry-routes/direct/syros-mykonos,15.3,17.0,19.9
+20260818023658,2026-08,26,https://www.ferryhopper.com/el/ferry-routes/direct/piraeus-naxos,42.0,42.0,83.0
+20260904165744,2026-09,4,https://www.ferryhopper.com/el/ferry-routes/direct/skopelos-volos,37.7,41.9,
+20260904141600,2026-09,8,https://www.ferryhopper.com/en/ferry-routes/direct/santorini-to-mykonos,58.0,58.0,
+20261204231355,2026-12,26,https://www.ferryhopper.com/en/ferry-routes/direct/piraeus-naxos,42.0,42.0,83.0
+20261210154413,2026-12,21,https://www.ferryhopper.com/en/ferry-routes/direct/athens-piraeus-to-santorini,41.0,41.0,102.5
