@@ -260,14 +260,14 @@
 "code": "FSK"
 },
 {
-"name": "FOLEGANDROS (ALL PORTS)",
-"countryName": "Greece",
-"code": "FOL00"
-},
-{
 "name": "FOLEGANDROS",
 "countryName": "Greece",
 "code": "FOL"
+},
+{
+"name": "FOLEGANDROS (ALL PORTS)",
+"countryName": "Greece",
+"code": "FOL00"
 },
 {
 "name": "FOURNI KORSEON (ALL PORTS)",
@@ -330,14 +330,14 @@
 "code": "IKA"
 },
 {
-"name": "IOS",
-"countryName": "Greece",
-"code": "IOS"
-},
-{
 "name": "IOS (ALL PORTS)",
 "countryName": "Greece",
 "code": "IOS00"
+},
+{
+"name": "IOS",
+"countryName": "Greece",
+"code": "IOS"
 },
 {
 "name": "IRAKLIA",
@@ -690,6 +690,11 @@
 "code": "PSA"
 },
 {
+"name": "PISO LIVADI, PAROS",
+"countryName": "Greece",
+"code": "PLV"
+},
+{
 "name": "PLATANIA",
 "countryName": "Greece",
 "code": "GRPIA"
@@ -710,14 +715,14 @@
 "code": "PKE"
 },
 {
-"name": "PORTO HELI (ALL PORTS)",
-"countryName": "Greece",
-"code": "PHE00"
-},
-{
 "name": "PORTO HELI",
 "countryName": "Greece",
 "code": "PHE"
+},
+{
+"name": "PORTO HELI (ALL PORTS)",
+"countryName": "Greece",
+"code": "PHE00"
 },
 {
 "name": "POUNTA (PAROS)",
@@ -780,14 +785,14 @@
 "code": "SAM"
 },
 {
-"name": "THIRA (SANTORINI)",
-"countryName": "Greece",
-"code": "JTR"
-},
-{
 "name": "SANTORINI (ALL PORTS)",
 "countryName": "Greece",
 "code": "JTR00"
+},
+{
+"name": "THIRA (SANTORINI)",
+"countryName": "Greece",
+"code": "JTR"
 },
 {
 "name": "SCHINOUSSA",
@@ -860,14 +865,14 @@
 "code": "SVA"
 },
 {
-"name": "SPETSES",
-"countryName": "Greece",
-"code": "SPE"
-},
-{
 "name": "SPETSES (ALL PORTS)",
 "countryName": "Greece",
 "code": "SPE00"
+},
+{
+"name": "SPETSES",
+"countryName": "Greece",
+"code": "SPE"
 },
 {
 "name": "SYMI (ALL PORTS)",
